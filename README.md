@@ -10,7 +10,9 @@ It's designed to be **forked and deployed to your own Fabric tenant** as a
 reference for building authenticated, data-backed apps on Fabric with Rayfin.
 
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
-&nbsp;License: MIT
+
+> 🧪 This is a **sample / test project** showing how to build and deploy an app
+> with **Rayfin** on **Microsoft Fabric**. Not an official Microsoft product.
 
 > 📚 Docs: [Setup guide](docs/setup-guide.md) ·
 > [Application documentation](docs/app-documentation.md) ·
@@ -151,15 +153,20 @@ model.
 | `npm run test` | Run unit tests with Vitest |
 | `npm run rayfin:up` | Deploy the full app to Fabric |
 
-## Contributing
+## Documentation
 
-Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and our
-[Code of Conduct](CODE_OF_CONDUCT.md). For security reports, see
-[SECURITY.md](SECURITY.md).
+- [Setup guide](docs/setup-guide.md) — deploy to your own Fabric, step by step
+- [Application documentation](docs/app-documentation.md) — architecture, data
+  model, and delivery lifecycle
+- [Live demo guide](docs/demo-guide.md) — scripted walkthrough
+- [SECURITY.md](SECURITY.md) — security model and secret handling
+- **Rayfin** — [`@microsoft/rayfin-cli`](https://www.npmjs.com/package/@microsoft/rayfin-cli)
+  (browse the bundled docs with `npx rayfin docs list` or
+  `npx rayfin docs search "<topic>"`)
+- **Microsoft Fabric** — [Fabric documentation](https://learn.microsoft.com/fabric/)
 
-## License
+## About
 
-[MIT](LICENSE) © Zava Deliveries authors
-
-This is an independent sample project and is not an official Microsoft product.
-"Microsoft Fabric" is a trademark of Microsoft.
+This is an independent **sample / test project** demonstrating Rayfin on
+Microsoft Fabric. It is not an official Microsoft product. "Microsoft Fabric" is
+a trademark of Microsoft.
