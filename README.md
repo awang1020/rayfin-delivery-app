@@ -18,6 +18,17 @@ reference for building authenticated, data-backed apps on Fabric with Rayfin.
 
 ---
 
+## Screenshots
+
+![Zava Deliveries — driver dashboard](docs/screenshots/driver-dashboard.png)
+
+_Driver dashboard — status filters, plus item names and a photo thumbnail on each delivery card._
+
+<!-- Add more screenshots here, e.g.:
+  ![New delivery form](docs/screenshots/new-delivery.png)
+  ![Customer confirmation](docs/screenshots/customer-confirm.png)
+-->
+
 ## Features
 
 - 🔐 **Authenticated** (Fabric SSO) with **row-level access** — a delivery is
@@ -38,9 +49,11 @@ Rayfin 1.33 · Microsoft Fabric (Auth + MSSQL/DAB) · Vitest · ESLint
 ## Prerequisites
 
 - **Node.js 20+** (see [.nvmrc](.nvmrc))
-- A **Microsoft Fabric** workspace on a capacity that supports Rayfin
-  AppBackends
+- A **Microsoft Fabric** workspace **on a Fabric capacity** (Trial or paid)
+- The **Fabric Apps (preview)** workload enabled by a tenant admin
 - An account with permission to create items in that workspace
+
+See [docs/setup-guide.md](docs/setup-guide.md) for the full step-by-step setup.
 
 ## Quickstart
 
@@ -53,8 +66,10 @@ cd delivery-app
 npm install
 
 # 3. Deploy the backend (auth + data + hosting) to YOUR Fabric workspace.
-#    This is interactive on first run (Microsoft sign-in).
-npx rayfin up
+#    Interactive on first run (Microsoft sign-in). Target a capacity-backed
+#    workspace explicitly instead of the default "My Workspace":
+npx rayfin up --workspace-id <your-fabric-workspace-id>
+#    (or: npx rayfin up --workspace "Workspace name")
 
 # 4. Run locally against your deployment
 npm run dev          # http://localhost:5173
@@ -79,9 +94,27 @@ This repo intentionally ships **no** tenant-specific configuration:
   `rayfin up` registers your deployed `*.webapp.fabricapps.net` URL
   automatically on first deploy.
 
-So after forking, just run `npx rayfin up` and everything is created under your
-own workspace. See [SECURITY.md](SECURITY.md) for the security model and secret
-handling.
+### Choosing the target workspace
+
+Nothing in the repo points to anyone else's workspace, so each person deploys
+into **their own**. On first deploy, `rayfin up` falls back to the default
+**“My Workspace”** unless you specify one — and since a Fabric data app
+**requires a Fabric capacity**, you should target a capacity-backed workspace
+explicitly:
+
+```bash
+npx rayfin up --workspace-id <your-fabric-workspace-id>
+# or by name
+npx rayfin up --workspace "Workspace name"
+# or from the portal URL
+npx rayfin up --workspace-uri https://app.fabric.microsoft.com/groups/<id>/list
+```
+
+The chosen workspace is recorded locally in `rayfin/.deployments.json`
+(git-ignored) for subsequent deploys. See
+[docs/setup-guide.md](docs/setup-guide.md) for the full prerequisites (capacity,
+Fabric Apps preview workload) and [SECURITY.md](SECURITY.md) for the security
+model.
 
 ## Project structure
 
