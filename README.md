@@ -168,5 +168,4 @@ model.
 ## About
 
 This is an independent **sample / test project** demonstrating Rayfin on
-Microsoft Fabric. It is not an official Microsoft product. "Microsoft Fabric" is
-a trademark of Microsoft.
+Microsoft Fabric.
